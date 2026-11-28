@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evelyn in der Schweiz</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(255, 255, 255, 0.65);
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --accent-primary: #be185d;
+      --tile-days-bg: rgba(252, 231, 243, 0.85);
+      --tile-days-text: #be185d;
+      --tile-hours-bg: rgba(254, 243, 199, 0.85);
+      --tile-hours-text: #b45309;
+      --progress-bg: #e2e8f0;
+      --progress-fill: linear-gradient(90deg, #ec4899, #f59e0b, #10b981);
+      --btn-bg: #1e293b;
+      --btn-text: #ffffff;
+      --btn-secondary-bg: rgba(241, 245, 249, 0.9);
+      --btn-secondary-text: #1e293b;
+      --modal-bg: #ffffff;
+      --input-bg: #f8fafc;
+      --input-border: #cbd5e1;
+      --shadow: 0 20px 45px -15px rgba(15, 23, 42, 0.14);
+    }
+
+    [data-theme="dark"] {
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      --card-bg: rgba(15, 23, 42, 0.82);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --accent-primary: #f472b6;
+      --tile-days-bg: rgba(131, 24, 67, 0.45);
+      --tile-days-text: #f9a8d4;
+      --tile-hours-bg: rgba(120, 53, 15, 0.45);
+      --tile-hours-text: #fcd34d;
+      --progress-bg: #334155;
+      --btn-bg: #f8fafc;
+      --btn-text: #0f172a;
+      --btn-secondary-bg: rgba(30, 41, 59, 0.9);
+      --btn-secondary-text: #f8fafc;
+      --modal-bg: #1e293b;
+      --input-bg: #0f172a;
+      --input-border: #475569;
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      position: relative;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    /* Hintergrundbild-Ebene & Abdunklung */
+    #bg-image-layer {
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    #bg-overlay-layer {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0);
+      z-index: 1;
+      pointer-events: none;
+      transition: background 0.3s ease;
+    }
+
+    /* Partikel-Container */
+    #particle-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      top: -30px;
+      user-select: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.85;
+      }
+      90% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Unauffällige Steuerungsleiste oben rechts */
+    .top-controls {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--card-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      opacity: 0.88;
+      transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      transform: translateY(-1px);
+      opacity: 1;
+    }
+
+    /* Hauptkarte */
+    .countdown-card {
+      position: relative;
+      z-index: 10;
+      width: min(92vw, 680px);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 28px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin: 24px 0;
+    }
+
+    .hero-icon-btn {
+      background: transparent;
+      border: none;
+      font-size: 3.3rem;
+      line-height: 1;
+      margin-bottom: 14px;
+      cursor: pointer;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .hero-icon-btn:hover {
+      transform: scale(1.1);
+    }
+
+    h1#event-title {
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 2px 8px;
+      display: inline-block;
+      transition: background 0.2s ease;
+    }
+
+    h1#event-title:hover {
+      background: rgba(148, 163, 184, 0.16);
+    }
+
+    #event-date-label {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    /* Kacheln: Tage & Stunden */
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(130px, 210px));
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .time-tile {
+      border-radius: 20px;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      transition: transform 0.2s ease;
+    }
+
+    .time-tile:hover {
+      transform: translateY(-2px);
+    }
+
+    .tile-days {
+      background: var(--tile-days-bg);
+      color: var(--tile-days-text);
+    }
+
+    .tile-hours {
+      background: var(--tile-hours-bg);
+      color: var(--tile-hours-text);
+    }
+
+    .tile-value {
+      font-size: clamp(2.5rem, 6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tile-label {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    /* Fortschrittsbalken */
+    .progress-section {
+      margin-bottom: 4px;
+      text-align: left;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--progress-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--progress-fill);
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
+    /* Buttons in Modals */
+    .primary-btn {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.93;
+    }
+
+    .secondary-btn {
+      background: var(--btn-secondary-bg);
+      color: var(--btn-secondary-text);
+      border: 1px solid var(--input-border);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .secondary-btn:hover {
+      opacity: 0.88;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--modal-bg);
+      color: var(--text-primary);
+      width: min(95vw, 580px);
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--card-border);
+    }
+
+    .modal-box.wide {
+      width: min(96vw, 760px);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Export-Hinweisbox */
+    .export-box {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 18px;
+      text-align: left;
+    }
+
+    .export-box-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .export-box-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    /* Icon-Auswahlfenster */
+    .icon-category-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .cat-tab {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-tab.active {
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      border-color: var(--btn-bg);
+    }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 10px;
+      max-height: 300px;
+      overflow-y: auto;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+
+    .icon-choice {
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      border: 2px solid var(--input-border);
+      background: var(--input-bg);
+      font-size: 1.9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .icon-choice:hover {
+      transform: scale(1.06);
+      border-color: var(--accent-primary);
+    }
+
+    .icon-choice.selected {
+      border-color: var(--accent-primary);
+      background: rgba(190, 24, 93, 0.12);
+    }
+
+    /* Bild-Auswahlfenster (Galerie) */
+    .search-bar-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-bar-row select {
+      width: auto;
+      min-width: 175px;
+    }
+
+    .search-bar-row input {
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .api-key-box {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      display: none;
+    }
+
+    .api-key-box.visible {
+      display: block;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 10px;
+      max-height: 340px;
+      overflow-y: auto;
+      padding: 4px;
+      margin-top: 10px;
+    }
+
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      background: var(--input-bg);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+      border-color: var(--accent-primary);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+      color: #fff;
+      font-size: 0.68rem;
+      padding: 12px 6px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin: 8px 0;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Hintergrund-Ebenen -->
+  <div id="bg-image-layer" style="background-image: url(&quot;https://live.staticflickr.com/7166/6743735651_1e5c77d7f5_b.jpg&quot;); opacity: 1;"></div>
+  <div id="bg-overlay-layer" style="background: rgba(15, 23, 42, 0.35);"></div>
+
+  <!-- Partikel-Ebene -->
+  <div id="particle-layer"></div>
+
+  <!-- Unauffällige Steuerungsleiste oben rechts -->
+  <div class="top-controls">
+    <button type="button" class="icon-btn" id="open-settings-btn" title="Countdown &amp; Thema anpassen">
+      <span>🎛️</span>
+      <span>Anpassen</span>
+    </button>
+    <button type="button" class="icon-btn" id="theme-toggle-btn" title="Hell/Dunkel-Modus wechseln">
+      <span id="theme-toggle-icon">🌙</span>
+      <span id="theme-toggle-text">Dunkel</span>
+    </button>
+  </div>
+
+  <!-- Haupt-Countdown-Karte -->
+  <main class="countdown-card">
+    <button type="button" class="hero-icon-btn" id="hero-icon-btn" title="Icon auswählen">🇨🇭</button>
+    <div>
+      <h1 id="event-title" title="Klicken, um Titel direkt zu bearbeiten">Evelyn in der Schweiz</h1>
+    </div>
+    <div id="event-date-label">Freitag, 14. Mai 2027 • 20:00 Uhr</div>
+
+    <div class="tiles-grid">
+      <div class="time-tile tile-days">
+        <span class="tile-value" id="val-days">166</span>
+        <span class="tile-label">Tage</span>
+      </div>
+      <div class="time-tile tile-hours">
+        <span class="tile-value" id="val-hours">22</span>
+        <span class="tile-label">Stunden</span>
+      </div>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-header">
+        <span>Fortschritt bis zum Ziel</span>
+        <span id="progress-percent">0,0 %</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Einstellungs-Modal -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Countdown &amp; Thema anpassen</h2>
+        <button class="close-btn" id="close-settings-btn">×</button>
+      </div>
+
+      <div class="form-group">
+        <label for="input-title">Freier Titel des Countdowns</label>
+        <input type="text" id="input-title" class="form-control" placeholder="Beliebigen Titel eingeben...">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="input-date">Zieldatum</label>
+          <input type="date" id="input-date" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="input-time">Uhrzeit</label>
+          <input type="time" id="input-time" class="form-control" value="00:00">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Icon &amp; Hintergrundbild</label>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+          <button type="button" class="secondary-btn" id="open-icon-picker-btn">
+            <span id="settings-icon-preview">🇨🇭</span> Icon-Sammlung öffnen
+          </button>
+          <button type="button" class="secondary-btn" id="open-gallery-btn">
+            🖼️ Hintergrundbild wählen
+          </button>
+          <button type="button" class="secondary-btn" id="clear-bg-btn">
+            ✖ Bild entfernen
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="input-overlay">Hintergrund-Abdunklung für bessere Lesbarkeit: <span id="overlay-val">35</span> %</label>
+        <input type="range" id="input-overlay" min="0" max="80" value="20" style="width: 100%;">
+      </div>
+
+      <div class="form-group" style="display: flex; align-items: center; gap: 8px;">
+        <input type="checkbox" id="input-particles" checked="">
+        <label for="input-particles" style="margin: 0; cursor: pointer;">Schwebende Partikel passend zum Icon anzeigen</label>
+      </div>
+
+      <!-- Weitergabe / Selbst-Export -->
+      <div class="export-box">
+        <div class="export-box-title">📤 Zum Weitergeben exportieren</div>
+        <div class="export-box-desc">
+          Speichert eine eigenständige HTML-Datei mit deinen aktuell eingestellten Werten (Titel, Datum, Icon, Hintergrundbild &amp; Design), sodass Empfänger exakt diese Ansicht sehen.
+        </div>
+        <button type="button" class="secondary-btn" id="export-html-btn">
+          💾 HTML mit Einstellungen speichern
+        </button>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="secondary-btn" id="cancel-settings-btn">Abbrechen</button>
+        <button type="button" class="primary-btn" id="save-settings-btn">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Icon-Auswahlfenster (Modal) -->
+  <div class="modal-backdrop" id="icon-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Icon aus Sammlung wählen</h2>
+        <button class="close-btn" id="close-icon-modal-btn">×</button>
+      </div>
+
+      <div class="icon-category-tabs" id="icon-category-tabs"><button type="button" class="cat-tab active">Alle</button><button type="button" class="cat-tab">Reisen &amp; Natur</button><button type="button" class="cat-tab">Feiern &amp; Anlässe</button><button type="button" class="cat-tab">Zeit &amp; Alltag</button><button type="button" class="cat-tab">Kultur &amp; Genuss</button></div>
+      <div class="icon-grid" id="icon-grid"><button type="button" class="icon-choice">🏔️</button><button type="button" class="icon-choice">🇨🇭</button><button type="button" class="icon-choice">🚢</button><button type="button" class="icon-choice">✈️</button><button type="button" class="icon-choice">🚂</button><button type="button" class="icon-choice">🏖️</button><button type="button" class="icon-choice">🌊</button><button type="button" class="icon-choice">🌲</button><button type="button" class="icon-choice">🌸</button><button type="button" class="icon-choice">🌷</button><button type="button" class="icon-choice">☀️</button><button type="button" class="icon-choice">❄️</button><button type="button" class="icon-choice">🌅</button><button type="button" class="icon-choice">🗺️</button><button type="button" class="icon-choice">🧭</button><button type="button" class="icon-choice">⛺</button><button type="button" class="icon-choice">🚲</button><button type="button" class="icon-choice">🥾</button><button type="button" class="icon-choice">🏞️</button><button type="button" class="icon-choice">🏝️</button><button type="button" class="icon-choice">🎉</button><button type="button" class="icon-choice">🥂</button><button type="button" class="icon-choice">🎂</button><button type="button" class="icon-choice">🎁</button><button type="button" class="icon-choice">🎈</button><button type="button" class="icon-choice">✨</button><button type="button" class="icon-choice">🎆</button><button type="button" class="icon-choice">🥳</button><button type="button" class="icon-choice">💐</button><button type="button" class="icon-choice">🐣</button><button type="button" class="icon-choice">🐰</button><button type="button" class="icon-choice">🎄</button><button type="button" class="icon-choice">🕯️</button><button type="button" class="icon-choice">❤️</button><button type="button" class="icon-choice">💍</button><button type="button" class="icon-choice">🎓</button><button type="button" class="icon-choice">🏆</button><button type="button" class="icon-choice">🎊</button><button type="button" class="icon-choice">🍾</button><button type="button" class="icon-choice">🌟</button><button type="button" class="icon-choice selected">⏳</button><button type="button" class="icon-choice">⌛</button><button type="button" class="icon-choice">📅</button><button type="button" class="icon-choice">⏰</button><button type="button" class="icon-choice">🎯</button><button type="button" class="icon-choice">🚀</button><button type="button" class="icon-choice">🔔</button><button type="button" class="icon-choice">📌</button><button type="button" class="icon-choice">🏁</button><button type="button" class="icon-choice">💼</button><button type="button" class="icon-choice">🏠</button><button type="button" class="icon-choice">☕</button><button type="button" class="icon-choice">📚</button><button type="button" class="icon-choice">🖋️</button><button type="button" class="icon-choice">💡</button><button type="button" class="icon-choice">🛠️</button><button type="button" class="icon-choice">🌱</button><button type="button" class="icon-choice">🍀</button><button type="button" class="icon-choice">🌈</button><button type="button" class="icon-choice">⭐</button><button type="button" class="icon-choice">🎭</button><button type="button" class="icon-choice">🎨</button><button type="button" class="icon-choice">🎶</button><button type="button" class="icon-choice">📸</button><button type="button" class="icon-choice">🎬</button><button type="button" class="icon-choice">🏛️</button><button type="button" class="icon-choice">🍷</button><button type="button" class="icon-choice">🍽️</button><button type="button" class="icon-choice">🍰</button><button type="button" class="icon-choice">🥨</button><button type="button" class="icon-choice">🎻</button><button type="button" class="icon-choice">🎸</button><button type="button" class="icon-choice">📖</button><button type="button" class="icon-choice">♟️</button><button type="button" class="icon-choice">🔭</button><button type="button" class="icon-choice">⛵</button><button type="button" class="icon-choice">🎢</button><button type="button" class="icon-choice">🎡</button><button type="button" class="icon-choice">🏟️</button><button type="button" class="icon-choice">🎤</button></div>
+
+      <div class="form-group" style="margin-top: 10px;">
+        <label for="custom-emoji-input">Oder eigenes Icon / Emoji eingeben:</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="custom-emoji-input" class="form-control" maxlength="8" placeholder="z. B. 🇨🇭 oder 🚂">
+          <button type="button" class="primary-btn" id="apply-custom-emoji-btn" style="padding: 10px 18px;">Übernehmen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bild-Auswahlfenster (Galerie-Modal) -->
+  <div class="modal-backdrop" id="gallery-modal">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h2>Hintergrundbild auswählen</h2>
+        <button class="close-btn" id="close-gallery-btn">×</button>
+      </div>
+
+      <div class="search-bar-row">
+        <select id="provider-select" class="form-control">
+          <option value="openverse">Openverse (ohne Key)</option>
+          <option value="wikimedia">Wikimedia Commons (ohne Key)</option>
+          <option value="picsum">Lorem Picsum Zufall (ohne Key)</option>
+          <option value="pixabay">Pixabay (mit kostenlosem Key)</option>
+          <option value="unsplash">Unsplash (mit kostenlosem Key)</option>
+        </select>
+        <input type="text" id="gallery-search-input" class="form-control" placeholder="Suchbegriff (z. B. Switzerland Alps, Lake, Spring)..." value="switzerland mountains">
+        <button type="button" class="primary-btn" id="gallery-search-btn" style="padding: 10px 18px;">Suchen</button>
+      </div>
+
+      <div class="api-key-box" id="api-key-box">
+        <label for="provider-api-key" style="display:block; margin-bottom:4px; font-weight:600;">API-Key eingeben (wird lokal im Browser gespeichert):</label>
+        <input type="password" id="provider-api-key" class="form-control" placeholder="API-Key einfügen...">
+      </div>
+
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px;">
+        <label class="secondary-btn" style="cursor: pointer; margin: 0;">
+          📁 Eigenes Foto hochladen
+          <input type="file" id="local-file-input" accept="image/*" style="display: none;">
+        </label>
+        <input type="url" id="direct-url-input" class="form-control" style="flex: 1; min-width: 180px;" placeholder="Oder direkte Bild-URL (https://...) einfügen">
+        <button type="button" class="secondary-btn" id="apply-direct-url-btn">Übernehmen</button>
+      </div>
+
+      <div class="status-text" id="gallery-status">12 Bilder gefunden – klicke ein Bild zum Übernehmen an:</div>
+      <div class="gallery-grid" id="gallery-grid"><div class="gallery-item">
+            <img src="https://api.openverse.org/v1/images/568dd2d9-6f76-4b7e-ae48-36f30755720f/thumb/" alt="#running #runningadventures #switzerland #forest" loading="lazy">
+            <div class="gallery-caption">#running #runningadventures #switzerland #forest</div>
+          </div><div class="gallery-item">
+            <img src="https://api.openverse.org/v1/images/25195cc9-50f9-421d-b589-42cfd8ae4492/thumb/" alt="#autumn #nofilter #nofilterneeded #switzerland #forest #field #countryside" loading="lazy">
+            <div class="gallery-caption">#autumn #nofilter #nofilterneeded #switzerland #forest #field #countryside</div>
+          </div><div class="gallery-item">
+            <img src="https://api.openverse.org/v1/images/ece3877e-a3fa-4e72-8aed-581afcdf785c/thumb/" alt="Switzerland Forest" loading="lazy">
+            <div class="gallery-caption">Switzerland Forest</div>
+          </div><div class="gallery-item">
+            <img src="https://api.openverse.org/v1/images/a0ab12f7-e0f8-494f-98eb-04e61384aba2/thumb/" alt="Switzerland Forest" loading="lazy">
+            <div class="gallery-caption">Switzerland Forest</div>
+          </div><div class="gallery-item">
+            <img src="https://api.openverse.org/v1/images/546c32c5-e4ac-4455-b3c9-2a8d45d73e1e/thumb/" alt="Switzerland Forest" loading="lazy">
+            <div class="gallery-caption">Switzerland Forest</div>
+          </div><div class="gallery-item">
+            <img src="https://api.openverse.org/v1/images/e3ac3769-31f5-4552-9263-89b20823c21b/thumb/" alt="Switzerland Forest" loading="lazy">
+            <div class="gallery-caption">Switzerland Forest</div>
+          </div><div class="gallery-item">
+            <img src="https://api.openverse.org/v1/images/c41d5e5d-9b30-4448-8653-70186bdbb0a9/thumb/" alt="Switzerland Forest" loading="lazy">
+            <div class="gallery-caption">Switzerland Forest</div>
+          </div><div class="gallery-item">
+            <img src="https://api.openverse.org/v1/images/c045bb8d-2884-4462-91a9-a4471ae4ad81/thumb/" alt="Switzerland Forest" loading="lazy">
+            <div class="gallery-caption">Switzerland Forest</div>
+          </div><div class="gallery-item">
+            <img src="https://api.openverse.org/v1/images/0e7d4286-e8c3-4b29-a55a-2c64d7e48d93/thumb/" alt="Switzerland Forest" loading="lazy">
+            <div class="gallery-caption">Switzerland Forest</div>
+          </div><div class="gallery-item">
+            <img src="https://api.openverse.org/v1/images/c18c8df8-1e5b-4578-a050-df9dc7f6b7db/thumb/" alt="File:Couple photoshoot in Switzerland forest (Unsplash).jpg" loading="lazy">
+            <div class="gallery-caption">File:Couple photoshoot in Switzerland forest (Unsplash).jpg</div>
+          </div><div class="gallery-item">
+            <img src="https://api.openverse.org/v1/images/ea94e87e-1ba2-4256-a778-1013bf362947/thumb/" alt="Green forest" loading="lazy">
+            <div class="gallery-caption">Green forest</div>
+          </div><div class="gallery-item">
+            <img src="https://api.openverse.org/v1/images/b8aebf42-c9a6-4797-b658-1c44aa9d8082/thumb/" alt="Pretty landscape" loading="lazy">
+            <div class="gallery-caption">Pretty landscape</div>
+          </div></div>
+    </div>
+  </div>
+
+  <!-- Eingebettete Standard-Konfiguration (wird beim HTML-Export automatisch aktualisiert) -->
+  <script id="embedded-config-script" type="application/json">
+{
+  "configVersion": 1795893330640,
+  "title": "Evelyn in der Schweiz",
+  "targetDate": "2027-05-14",
+  "targetTime": "20:00",
+  "createdAt": 1795893330639,
+  "icon": "🇨🇭",
+  "bgImage": "https://live.staticflickr.com/7166/6743735651_1e5c77d7f5_b.jpg",
+  "overlayOpacity": 35,
+  "particlesEnabled": true,
+  "uiTheme": "light"
+}
+  </script>
+
+  <script>
+    // Icon-Sammlung nach Kategorien
+    const ICON_COLLECTION = {
+      "Alle": [],
+      "Reisen & Natur": [
+        "🏔️", "🇨🇭", "🚢", "✈️", "🚂", "🏖️", "🌊", "🌲", "🌸", "🌷",
+        "☀️", "❄️", "🌅", "🗺️", "🧭", "⛺", "🚲", "🥾", "🏞️", "🏝️"
+      ],
+      "Feiern & Anlässe": [
+        "🎉", "🥂", "🎂", "🎁", "🎈", "✨", "🎆", "🥳", "💐", "🐣",
+        "🐰", "🎄", "🕯️", "❤️", "💍", "🎓", "🏆", "🎊", "🍾", "🌟"
+      ],
+      "Zeit & Alltag": [
+        "⏳", "⌛", "📅", "⏰", "🎯", "🚀", "🔔", "📌", "🏁", "💼",
+        "🏠", "☕", "📚", "🖋️", "💡", "🛠️", "🌱", "🍀", "🌈", "⭐"
+      ],
+      "Kultur & Genuss": [
+        "🎭", "🎨", "🎶", "📸", "🎬", "🏛️", "🍷", "🍽️", "🍰", "🥨",
+        "🎻", "🎸", "📖", "♟️", "🔭", "⛵", "🎢", "🎡", "🏟️", "🎤"
+      ]
+    };
+
+    ICON_COLLECTION["Alle"] = [
+      ...ICON_COLLECTION["Reisen & Natur"],
+      ...ICON_COLLECTION["Feiern & Anlässe"],
+      ...ICON_COLLECTION["Zeit & Alltag"],
+      ...ICON_COLLECTION["Kultur & Genuss"]
+    ];
+
+    function getDefaultTargetDate() {
+      const d = new Date();
+      d.setDate(d.getDate() + 60);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function readEmbeddedConfig() {
+      try {
+        const el = document.getElementById("embedded-config-script");
+        if (el && el.textContent.trim()) {
+          return JSON.parse(el.textContent);
+        }
+      } catch (e) {
+        console.warn("Konnte eingebettete Konfiguration nicht lesen:", e);
+      }
+      return {};
+    }
+
+    const EMBEDDED_CONFIG = readEmbeddedConfig();
+    // Eindeutiger Storage-Key pro Export-Stand, damit exportierte Dateien sofort ihre eigenen Werte laden
+    const STORAGE_KEY = "custom_countdown_v5_" + (EMBEDDED_CONFIG.configVersion || 1);
+
+    function getBaseState() {
+      return {
+        configVersion: EMBEDDED_CONFIG.configVersion || 1,
+        title: EMBEDDED_CONFIG.title || "Mein Countdown",
+        targetDate: EMBEDDED_CONFIG.targetDate || getDefaultTargetDate(),
+        targetTime: EMBEDDED_CONFIG.targetTime || "00:00",
+        createdAt: EMBEDDED_CONFIG.createdAt || Date.now(),
+        icon: EMBEDDED_CONFIG.icon || "⏳",
+        bgImage: EMBEDDED_CONFIG.bgImage || "",
+        overlayOpacity:
+          typeof EMBEDDED_CONFIG.overlayOpacity === "number" ? EMBEDDED_CONFIG.overlayOpacity : 20,
+        particlesEnabled:
+          typeof EMBEDDED_CONFIG.particlesEnabled === "boolean"
+            ? EMBEDDED_CONFIG.particlesEnabled
+            : true,
+        uiTheme: EMBEDDED_CONFIG.uiTheme || "light"
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      const base = getBaseState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          return { ...base, ...JSON.parse(raw) };
+        }
+      } catch (e) {
+        console.warn("Konnte gespeicherten Zustand nicht laden:", e);
+      }
+      return base;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Speichern im localStorage fehlgeschlagen:", e);
+      }
+    }
+
+    // UI & visuelles Thema anwenden
+    function applyVisualTheme() {
+      document.documentElement.setAttribute("data-theme", state.uiTheme);
+      document.title = state.title || "Countdown";
+
+      const toggleIcon = document.getElementById("theme-toggle-icon");
+      const toggleText = document.getElementById("theme-toggle-text");
+      if (state.uiTheme === "dark") {
+        toggleIcon.textContent = "☀️";
+        toggleText.textContent = "Hell";
+      } else {
+        toggleIcon.textContent = "🌙";
+        toggleText.textContent = "Dunkel";
+      }
+
+      document.getElementById("hero-icon-btn").textContent = state.icon || "⏳";
+      document.getElementById("settings-icon-preview").textContent = state.icon || "⏳";
+
+      const bgLayer = document.getElementById("bg-image-layer");
+      const overlayLayer = document.getElementById("bg-overlay-layer");
+
+      if (state.bgImage) {
+        bgLayer.style.backgroundImage = `url("${state.bgImage}")`;
+        bgLayer.style.opacity = "1";
+        overlayLayer.style.background = `rgba(15, 23, 42, ${state.overlayOpacity / 100})`;
+      } else {
+        bgLayer.style.backgroundImage = "none";
+        bgLayer.style.opacity = "0";
+        overlayLayer.style.background = "transparent";
+      }
+
+      renderParticles();
+    }
+
+    function renderParticles() {
+      const layer = document.getElementById("particle-layer");
+      layer.innerHTML = "";
+      if (!state.particlesEnabled) return;
+
+      const mainIcon = state.icon || "✨";
+      const symbols = [mainIcon, "✨", mainIcon, "•"];
+      const count = 14;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "particle";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.fontSize = `${13 + Math.random() * 13}px`;
+        el.style.animationDuration = `${10 + Math.random() * 12}s`;
+        el.style.animationDelay = `${-Math.random() * 16}s`;
+        layer.appendChild(el);
+      }
+    }
+
+    // Countdown-Berechnung (Tage & Stunden)
+    function updateCountdown() {
+      const targetStr = `${state.targetDate}T${state.targetTime || "00:00"}:00`;
+      const target = new Date(targetStr);
+      const now = new Date();
+
+      document.getElementById("event-title").textContent = state.title || "Mein Countdown";
+
+      if (!isNaN(target.getTime())) {
+        const dateFormatter = new Intl.DateTimeFormat("de-DE", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+        document.getElementById("event-date-label").textContent =
+          `${dateFormatter.format(target)} • ${state.targetTime || "00:00"} Uhr`;
+      }
+
+      const diffMs = target - now;
+      if (diffMs <= 0 || isNaN(diffMs)) {
+        document.getElementById("val-days").textContent = "00";
+        document.getElementById("val-hours").textContent = "00";
+        document.getElementById("progress-percent").textContent = "100,0 %";
+        document.getElementById("progress-fill").style.width = "100%";
+        return;
+      }
+
+      const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+      const days = Math.floor(totalHours / 24);
+      const hours = totalHours % 24;
+
+      document.getElementById("val-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("val-hours").textContent = String(hours).padStart(2, "0");
+
+      const startRef = state.createdAt || now.getTime() - 86400000;
+      const totalSpan = Math.max(target.getTime() - startRef, 1);
+      const elapsed = Math.max(now.getTime() - startRef, 0);
+      const pct = Math.min(100, Math.max(0, (elapsed / totalSpan) * 100));
+
+      document.getElementById("progress-percent").textContent =
+        pct.toFixed(1).replace(".", ",") + " %";
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    // Hell/Dunkel-Modus Umschalter
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      state.uiTheme = state.uiTheme === "light" ? "dark" : "light";
+      saveState();
+      applyVisualTheme();
+    });
+
+    // Direkte Titel-Bearbeitung per Klick auf die Überschrift
+    document.getElementById("event-title").addEventListener("click", () => {
+      const nextTitle = prompt("Neuen Titel für den Countdown eingeben:", state.title);
+      if (nextTitle !== null && nextTitle.trim() !== "") {
+        state.title = nextTitle.trim();
+        saveState();
+        updateCountdown();
+        applyVisualTheme();
+      }
+    });
+
+    // Einstellungs-Modal
+    const settingsModal = document.getElementById("settings-modal");
+    let draftIcon = state.icon;
+
+    function openSettingsModal() {
+      document.getElementById("input-title").value = state.title;
+      document.getElementById("input-date").value = state.targetDate;
+      document.getElementById("input-time").value = state.targetTime;
+      document.getElementById("input-overlay").value = state.overlayOpacity;
+      document.getElementById("overlay-val").textContent = state.overlayOpacity;
+      document.getElementById("input-particles").checked = state.particlesEnabled;
+      draftIcon = state.icon;
+      document.getElementById("settings-icon-preview").textContent = draftIcon;
+      settingsModal.classList.add("open");
+    }
+
+    function applyFormToState() {
+      const newDate = document.getElementById("input-date").value;
+      const newTime = document.getElementById("input-time").value || "00:00";
+      if (newDate !== state.targetDate || newTime !== state.targetTime) {
+        state.createdAt = Date.now();
+      }
+      state.title = document.getElementById("input-title").value.trim() || "Mein Countdown";
+      state.targetDate = newDate || state.targetDate;
+      state.targetTime = newTime;
+      state.icon = draftIcon;
+      state.overlayOpacity = Number(document.getElementById("input-overlay").value);
+      state.particlesEnabled = document.getElementById("input-particles").checked;
+    }
+
+    document.getElementById("open-settings-btn").addEventListener("click", openSettingsModal);
+    document.getElementById("close-settings-btn").addEventListener("click", () => {
+      settingsModal.classList.remove("open");
+    });
+    document.getElementById("cancel-settings-btn").addEventListener("click", () => {
+      settingsModal.classList.remove("open");
+    });
+
+    document.getElementById("input-overlay").addEventListener("input", (e) => {
+      document.getElementById("overlay-val").textContent = e.target.value;
+    });
+
+    document.getElementById("clear-bg-btn").addEventListener("click", () => {
+      state.bgImage = "";
+      saveState();
+      applyVisualTheme();
+    });
+
+    document.getElementById("save-settings-btn").addEventListener("click", () => {
+      applyFormToState();
+      saveState();
+      applyVisualTheme();
+      updateCountdown();
+      settingsModal.classList.remove("open");
+    });
+
+    // Selbst-Export als fertige HTML-Datei mit eingebetteten Einstellungen
+    document.getElementById("export-html-btn").addEventListener("click", () => {
+      applyFormToState();
+      saveState();
+      applyVisualTheme();
+      updateCountdown();
+
+      const exportConfig = {
+        ...state,
+        configVersion: Date.now()
+      };
+
+      // Aktuelles Dokument klonen, um sauberes Ausgangs-HTML ohne temporäre DOM-Artefakte zu erhalten
+      const clonedDoc = document.documentElement.cloneNode(true);
+      clonedDoc.setAttribute("data-theme", exportConfig.uiTheme);
+
+      // Modals im Export schließen
+      clonedDoc.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
+      // Dynamisch erzeugte Partikel leeren (werden beim Laden neu gerendert)
+      const clonedParticles = clonedDoc.querySelector("#particle-layer");
+      if (clonedParticles) clonedParticles.innerHTML = "";
+
+      // Eingebetteten Konfigurationsblock aktualisieren
+      const configScript = clonedDoc.querySelector("#embedded-config-script");
+      if (configScript) {
+        // Schutz vor schließenden Script-Tags im JSON
+        configScript.textContent = "\n" + JSON.stringify(exportConfig, null, 2).replace(/<\/script/gi, "<\\/script") + "\n  ";
+      }
+
+      const fullHtml = "<!DOCTYPE html>\n" + clonedDoc.outerHTML;
+      const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+
+      const safeFilename = (exportConfig.title || "countdown")
+        .toLowerCase()
+        .replace(/[^a-z0-9äöüß_-]+/gi, "_")
+        .replace(/^_+|_+$/g, "") || "countdown";
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${safeFilename}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Icon-Auswahlfenster
+    const iconModal = document.getElementById("icon-modal");
+    const iconCategoryTabs = document.getElementById("icon-category-tabs");
+    const iconGrid = document.getElementById("icon-grid");
+    let activeIconCategory = "Alle";
+    let iconOpenedDirectlyFromCard = false;
+
+    function renderIconPicker() {
+      iconCategoryTabs.innerHTML = "";
+      Object.keys(ICON_COLLECTION).forEach((cat) => {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.className = "cat-tab" + (cat === activeIconCategory ? " active" : "");
+        tab.textContent = cat;
+        tab.addEventListener("click", () => {
+          activeIconCategory = cat;
+          renderIconPicker();
+        });
+        iconCategoryTabs.appendChild(tab);
+      });
+
+      iconGrid.innerHTML = "";
+      const list = ICON_COLLECTION[activeIconCategory] || [];
+      list.forEach((ico) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "icon-choice" + (ico === draftIcon ? " selected" : "");
+        btn.textContent = ico;
+        btn.addEventListener("click", () => {
+          applyChosenIcon(ico);
+        });
+        iconGrid.appendChild(btn);
+      });
+    }
+
+    function applyChosenIcon(ico) {
+      draftIcon = ico;
+      document.getElementById("settings-icon-preview").textContent = ico;
+      if (iconOpenedDirectlyFromCard) {
+        state.icon = ico;
+        saveState();
+        applyVisualTheme();
+      }
+      iconModal.classList.remove("open");
+    }
+
+    document.getElementById("open-icon-picker-btn").addEventListener("click", () => {
+      iconOpenedDirectlyFromCard = false;
+      renderIconPicker();
+      iconModal.classList.add("open");
+    });
+
+    document.getElementById("hero-icon-btn").addEventListener("click", () => {
+      iconOpenedDirectlyFromCard = true;
+      draftIcon = state.icon;
+      renderIconPicker();
+      iconModal.classList.add("open");
+    });
+
+    document.getElementById("close-icon-modal-btn").addEventListener("click", () => {
+      iconModal.classList.remove("open");
+    });
+
+    document.getElementById("apply-custom-emoji-btn").addEventListener("click", () => {
+      const val = document.getElementById("custom-emoji-input").value.trim();
+      if (val) {
+        applyChosenIcon(val);
+        document.getElementById("custom-emoji-input").value = "";
+      }
+    });
+
+    // Bild-Auswahlfenster (Galerie)
+    const galleryModal = document.getElementById("gallery-modal");
+    const providerSelect = document.getElementById("provider-select");
+    const apiKeyBox = document.getElementById("api-key-box");
+    const apiKeyInput = document.getElementById("provider-api-key");
+    const galleryGrid = document.getElementById("gallery-grid");
+    const galleryStatus = document.getElementById("gallery-status");
+
+    function updateProviderUI() {
+      const p = providerSelect.value;
+      if (p === "pixabay" || p === "unsplash") {
+        apiKeyBox.classList.add("visible");
+        apiKeyInput.value = localStorage.getItem(`api_key_${p}`) || "";
+      } else {
+        apiKeyBox.classList.remove("visible");
+      }
+    }
+
+    providerSelect.addEventListener("change", () => {
+      updateProviderUI();
+      searchImages();
+    });
+
+    apiKeyInput.addEventListener("change", () => {
+      const p = providerSelect.value;
+      if (p === "pixabay" || p === "unsplash") {
+        localStorage.setItem(`api_key_${p}`, apiKeyInput.value.trim());
+      }
+    });
+
+    document.getElementById("open-gallery-btn").addEventListener("click", () => {
+      updateProviderUI();
+      galleryModal.classList.add("open");
+      searchImages();
+    });
+
+    document.getElementById("close-gallery-btn").addEventListener("click", () => {
+      galleryModal.classList.remove("open");
+    });
+
+    document.getElementById("gallery-search-btn").addEventListener("click", searchImages);
+    document.getElementById("gallery-search-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") searchImages();
+    });
+
+    function selectBackgroundImage(url) {
+      state.bgImage = url;
+      saveState();
+      applyVisualTheme();
+      galleryModal.classList.remove("open");
+    }
+
+    document.getElementById("local-file-input").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        selectBackgroundImage(ev.target.result);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("apply-direct-url-btn").addEventListener("click", () => {
+      const url = document.getElementById("direct-url-input").value.trim();
+      if (url) selectBackgroundImage(url);
+    });
+
+    async function searchImages() {
+      const provider = providerSelect.value;
+      const query = document.getElementById("gallery-search-input").value.trim() || "nature";
+      galleryGrid.innerHTML = "";
+      galleryStatus.textContent = "Suche läuft...";
+
+      try {
+        let items = [];
+
+        if (provider === "openverse") {
+          const res = await fetch(
+            `https://api.openverse.org/v1/images/?q=${encodeURIComponent(query)}&page_size=12`
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          items = (data.results || []).map((img) => ({
+            thumb: img.thumbnail || img.url,
+            full: img.url,
+            title: img.title || "Openverse Bild"
+          }));
+        } else if (provider === "wikimedia") {
+          const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(
+            query + " filetype:bitmap"
+          )}&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=1280&format=json&origin=*`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const pages = data.query ? Object.values(data.query.pages) : [];
+          items = pages
+            .filter((p) => p.imageinfo && p.imageinfo[0])
+            .map((p) => ({
+              thumb: p.imageinfo[0].thumburl || p.imageinfo[0].url,
+              full: p.imageinfo[0].thumburl || p.imageinfo[0].url,
+              title: p.title.replace(/^File:/, "")
+            }));
+        } else if (provider === "picsum") {
+          const seedBase = Date.now();
+          for (let i = 0; i < 8; i++) {
+            const id = ((seedBase + i * 37) % 900) + 10;
+            items.push({
+              thumb: `https://picsum.photos/id/${id}/400/260`,
+              full: `https://picsum.photos/id/${id}/1600/1000`,
+              title: `Picsum #${id}`
+            });
+          }
+        } else if (provider === "pixabay") {
+          const key = apiKeyInput.value.trim();
+          if (!key) {
+            galleryStatus.textContent = "Bitte oben einen kostenlosen Pixabay API-Key eintragen.";
+            return;
+          }
+          const res = await fetch(
+            `https://pixabay.com/api/?key=${encodeURIComponent(key)}&q=${encodeURIComponent(
+              query
+            )}&image_type=photo&orientation=horizontal&per_page=12`
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          items = (data.hits || []).map((h) => ({
+            thumb: h.webformatURL,
+            full: h.largeImageURL,
+            title: h.tags || "Pixabay"
+          }));
+        } else if (provider === "unsplash") {
+          const key = apiKeyInput.value.trim();
+          if (!key) {
+            galleryStatus.textContent = "Bitte oben einen kostenlosen Unsplash Access Key eintragen.";
+            return;
+          }
+          const res = await fetch(
+            `https://api.unsplash.com/search/photos?query=${encodeURIComponent(
+              query
+            )}&orientation=landscape&per_page=12`,
+            { headers: { Authorization: `Client-ID ${key}` } }
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          items = (data.results || []).map((r) => ({
+            thumb: r.urls.small,
+            full: r.urls.regular,
+            title: r.alt_description || r.user?.name || "Unsplash"
+          }));
+        }
+
+        if (!items.length) {
+          galleryStatus.textContent = "Keine Bilder gefunden. Versuche einen englischen Suchbegriff.";
+          return;
+        }
+
+        galleryStatus.textContent = `${items.length} Bilder gefunden – klicke ein Bild zum Übernehmen an:`;
+        items.forEach((item) => {
+          const card = document.createElement("div");
+          card.className = "gallery-item";
+          card.innerHTML = `
+            <img src="${item.thumb}" alt="${item.title}" loading="lazy" />
+            <div class="gallery-caption">${item.title}</div>
+          `;
+          card.addEventListener("click", () => selectBackgroundImage(item.full));
+          galleryGrid.appendChild(card);
+        });
+      } catch (err) {
+        galleryStatus.textContent = `Fehler beim Laden (${err.message}). Wechsle ggf. auf Wikimedia Commons oder Lorem Picsum.`;
+      }
+    }
+
+    // Initialisierung
+    applyVisualTheme();
+    updateCountdown();
+    setInterval(updateCountdown, 15000);
+  </script>
+
+</body></html>
